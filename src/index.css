@@ -1,0 +1,160 @@
+/* BELLAM'S KITCHEN — Restaurant Background Image & High Contrast Text System */
+
+:root {
+  /* Warm Wooden & Neutral Palette */
+  --bg-dark: #120e0b;
+  --bg-card: rgba(18, 14, 11, 0.82);
+  --bg-hover: rgba(28, 22, 17, 0.9);
+
+  --accent-wood: #d9a05b;         /* High visibility Sandalwood / Amber */
+  --accent-wood-hover: #f0c285;
+  
+  --text-main: #ffffff;           /* Crisp Pure White for 100% legibility */
+  --text-sub: #dfd7cc;            /* High Contrast Cream */
+  --text-muted: #b8ac9e;          /* Readable Muted Warm Sand */
+
+  --border-hairline: rgba(217, 160, 91, 0.22);
+  --border-wood: rgba(217, 160, 91, 0.4);
+
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text-main);
+  line-height: 1.6;
+  
+  /* Fixed Real Restaurant Background Image with Dark Contrast Overlay */
+  background-image: 
+    linear-gradient(to bottom, rgba(12, 9, 7, 0.82) 0%, rgba(12, 9, 7, 0.88) 50%, rgba(12, 9, 7, 0.92) 100%),
+    url('/images/bg.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}
+
+.section-spacing {
+  padding: 7rem 0;
+}
+
+@media (max-width: 768px) {
+  .section-spacing {
+    padding: 4rem 0;
+  }
+}
+
+/* Typography with Text Shadows for High Legibility over background lights */
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+p, span, li, button, input {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* Glass Card with Contrast Backing */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* Minimal Wooden Buttons with high contrast */
+.btn-minimal {
+  background: rgba(18, 14, 11, 0.7);
+  backdrop-filter: blur(8px);
+  color: var(--text-main);
+  border: 1px solid var(--border-wood);
+  padding: 0.75rem 1.8rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+.btn-minimal:hover {
+  border-color: var(--accent-wood);
+  color: var(--accent-wood-hover);
+  background: rgba(38, 28, 20, 0.9);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #d9a05b 0%, #b57c43 100%);
+  color: #0c0907;
+  border: 1px solid var(--accent-wood);
+  padding: 0.75rem 1.8rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 4px 20px rgba(217, 160, 91, 0.3);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #f0c285 0%, #d9a05b 100%);
+  transform: translateY(-1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 160, 91, 0.35);
+  border-radius: 9999px;
+}
