@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, ArrowUpRight, Tv, Music, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Tv, Music } from 'lucide-react';
 
 export default function HeroSlider() {
   return (
@@ -151,13 +151,6 @@ export default function HeroSlider() {
           <span>Free Parking Lot</span>
         </div>
 
-      </div>
-
-      {/* Down Arrow */}
-      <div style={{ position: 'absolute', bottom: '2rem', left: '50%', transform: 'translateX(-50%)', opacity: 0.6 }}>
-        <a href="#story" style={{ color: '#ffffff' }}>
-          <ArrowDown size={20} />
-        </a>
       </div>
     </section>
   );
